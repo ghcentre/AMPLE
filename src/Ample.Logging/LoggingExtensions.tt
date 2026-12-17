@@ -1,0 +1,127 @@
+<#@ template language="C#" #>
+<#@ assembly name="System.Collections" #>
+<#@ assembly name="System.Linq" #>
+<#@ assembly name="System.Core" #>
+<#@ import namespace="System.Collections" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="System.Linq" #>
+using Microsoft.Extensions.Logging;
+
+namespace Ample.Logging;
+
+public static class LoggingExtensions
+{
+
+#pragma warning disable CA2254 // Template should be a static expression
+
+    extension<T>(ILogger<T> logger)
+    {
+<#
+        foreach(string lev in new string[] { "Trace", "Debug", "Information", "Warning", "Error", "Critical" })
+        {
+#>
+            #region <#= lev #>
+
+            /// <summary>
+            /// Formats and writes the <#= lev #> log message.
+            /// </summary>
+            /// <param name="message">The message to write.</param>
+            public void <#= lev#>(string? message)
+            {
+                if (logger.IsEnabled(LogLevel.<#= lev #>))
+                {
+                    logger.Log(LogLevel.<#= lev#>, message);
+                }
+            }
+
+            /// <summary>
+            /// Formats and writes the <#= lev #> log message with the exception details.
+            /// </summary>
+            /// <param name="exception">The exception to log.</param>
+            /// <param name="message">The message to write.</param>
+            public void <#= lev#>(Exception? exception, string? message)
+            {
+                if (logger.IsEnabled(LogLevel.<#= lev #>))
+                {
+                    logger.Log(LogLevel.<#= lev#>, exception, message);
+                }
+            }
+
+<#
+            for (int i = 1; i <= 8; i++)
+            {
+                string typeParams = string.Join(", ", System.Linq.Enumerable.Range(1, i).Select(x => $"T{x}"));
+                string args = string.Join(", ", Enumerable.Range(1, i).Select(x => $"in T{x} arg{x}"));
+                string arrayArgs = string.Join(", ", Enumerable.Range(1, i).Select(x => $"arg{x}"));
+
+#>
+                /// <summary>
+                /// Formats and writes the Trace log message with <#= i #> argument<# if (i != 1) { #>s<# } #>.
+                /// </summary>
+<#
+                for (int j = 1; j <= i; j++)
+                {
+#>
+                    /// <typeparam name="T<#= j #>">The type of argument <#= j #></typeparam>
+<#
+                } // for
+#>
+                /// <param name="message">The message to write.</param>
+<#
+                for (int j = 1; j <= i; j++)
+                {
+#>
+                    /// <param name="arg<#= j #>">The argument <#= j #> to substitute.</param>
+<#
+                } // for
+#>
+                public void <#= lev#><<#= typeParams#>>(string? message, <#= args #>)
+                {
+                    if (logger.IsEnabled(LogLevel.<#= lev #>))
+                    {
+                        logger.Log(LogLevel.<#= lev#>, message, [<#= arrayArgs #>]);
+                    }
+                }
+
+                /// <summary>
+                /// Formats and writes the Trace log message with the exception details and <#= i #> argument<# if (i != 1) { #>s<# } #>.
+                /// </summary>
+<#
+                for (int j = 1; j <= i; j++)
+                {
+#>
+                    /// <typeparam name="T<#= j #>">The type of argument <#= j #></typeparam>
+<#
+                } // for
+#>
+                /// <param name="exception">The exception to log.</param>
+                /// <param name="message">The message to write.</param>
+<#
+                for (int j = 1; j <= i; j++)
+                {
+#>
+                    /// <param name="arg<#= j #>">The argument <#= j #> to substitute.</param>
+<#
+                } // for
+#>
+                public void <#= lev#><<#= typeParams#>>(Exception? exception, string? message, <#= args #>)
+                {
+                    if (logger.IsEnabled(LogLevel.<#= lev #>))
+                    {
+                        logger.Log(LogLevel.<#= lev#>, exception, message, [<#= arrayArgs #>]);
+                    }
+                }
+
+<#
+            } // for
+#>
+            #endregion
+
+<#
+        } // foreach
+#>
+    }
+
+#pragma warning restore CA2254 // Template should be a static expression
+
+}

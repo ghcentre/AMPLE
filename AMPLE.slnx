@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/src/" Id="abd0d3d5-8d04-4959-9613-da7a492b79d2">
     <Project Path="src/Ample.Core/Ample.Core.csproj" />
+    <Project Path="src/Ample.Logging/Ample.Logging.csproj" Id="cb5d152d-127d-409e-8e53-44a8f5678d60" />
     <Project Path="src/Ample.Streams/Ample.Streams.csproj" />
   </Folder>
   <Folder Name="/tests/" Id="02ea681e-c7d8-13c7-8484-4ac65e1b71e8">
