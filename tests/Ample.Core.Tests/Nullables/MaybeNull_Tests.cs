@@ -4,6 +4,50 @@ namespace Ample.Core.Tests.Nullables;
 
 public class MaybeNull_Tests
 {
+    #region Map2(func)
+
+    [Fact]
+    public void Map2_ReferenceToReference_SourceIsNull_ReturnsNull()
+    {
+        string? source = null;
+        var result = source.Map2(s => s.ToUpper());
+        result.ShouldBeNull();
+    }
+
+    [Fact]
+    public void Map2_ReferenceToValue_SourceIsNull_ReturnsDefault()
+    {
+        string? source = null;
+        var result = source.Map2(s => s.Length);
+        result.ShouldBe(default);
+    }
+
+    [Fact]
+    public void Map2_ReferenceToNullableValue_SourceIsNull_ReturnsDefault()
+    {
+        string? source = null;
+        var result = source.Map2(s => (int?)s.Length);
+        result.ShouldBeNull();
+    }
+
+    [Fact]
+    public void Map2_NullableValueToValue_SourceIsNull_ReturnsDefault()
+    {
+        int? source = null;
+        var result = source.Map2(i => i + 1);
+        result.ShouldBe(default);
+    }
+
+    [Fact]
+    public void Map2_NullableValueToReference_SourceIsNull_ReturnsNull()
+    {
+        int? source = null;
+        var result = source.Map2(i => i.ToString());
+        result.ShouldBeNull();
+    }
+
+    #endregion
+
     #region Map(func)
 
     [Fact]
