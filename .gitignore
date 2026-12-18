@@ -401,3 +401,5 @@ FodyWeavers.xsd
 
 # secrets store
 /secrets/*
+# keep README.md inside secrets store
+!/secrets/README.md
