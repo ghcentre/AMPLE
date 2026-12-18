@@ -12,20 +12,6 @@ namespace Ample.Core.Nullables;
 /// methods on reference or nullable value types.</remarks>
 public static class MaybeNullExtensions
 {
-    [return: MaybeNull]
-    public static TResult Map2<TSource, TResult>(this TSource? source, Func<TSource, TResult> mapper) where TSource : class
-    {
-        Guard.Against.Null(mapper);
-        return source is null ? default : mapper(source);
-    }
-
-    [return: MaybeNull]
-    public static TResult Map2<TSource, TResult>(this TSource? source, Func<TSource, TResult> mapper) where TSource : struct
-    {
-        Guard.Against.Null(mapper);
-        return source is null ? default : mapper(source.Value);
-    }
-
     /// <summary>
     /// TODO: Add documentation for this method.
     /// </summary>
